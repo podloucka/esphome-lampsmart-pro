@@ -12,7 +12,7 @@ from esphome.const import (
     CONF_GROUP,
 )
 
-AUTO_LOAD = ["esp32_ble"]
+AUTO_LOAD = ["esp32_ble", "fan"]
 DEPENDENCIES = ["esp32"]
 
 lampsmartpro_ns = cg.esphome_ns.namespace('lampsmartpro')
