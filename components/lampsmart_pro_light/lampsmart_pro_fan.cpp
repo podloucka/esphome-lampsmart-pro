@@ -17,8 +17,10 @@ namespace esphome
 
     void LampSmartProFan::setup()
     {
-      register_service(&LampSmartProFan::on_pair, "pair_" + this->get_object_id());
-      register_service(&LampSmartProFan::on_unpair, "unpair_" + this->get_object_id());
+      char id_buf[OBJECT_ID_MAX_LEN];
+      std::string object_id = this->get_object_id_to(id_buf).str();
+      register_service(&LampSmartProFan::on_pair, "pair_" + object_id);
+      register_service(&LampSmartProFan::on_unpair, "unpair_" + object_id);
     }
 
     fan::FanTraits LampSmartProFan::get_traits()
