@@ -17,8 +17,10 @@ namespace esphome
 
     void LampSmartProLight::setup()
     {
-      register_service(&LampSmartProLight::on_pair, "pair_" + light_state_->get_object_id());
-      register_service(&LampSmartProLight::on_unpair, "unpair_" + light_state_->get_object_id());
+      char id_buf[OBJECT_ID_MAX_LEN];
+      std::string object_id = light_state_->get_object_id_to(id_buf).str();
+      register_service(&LampSmartProLight::on_pair, "pair_" + object_id);
+      register_service(&LampSmartProLight::on_unpair, "unpair_" + object_id);
     }
 
     light::LightTraits LampSmartProLight::get_traits()
